@@ -9,22 +9,24 @@ index.html                 페이지 (HTML + 링크: CSS/JS/데이터)
 assets/
   css/style.css            Cinematic Editorial 스타일 (다크 모노크롬, 반응형)
   js/app.js                작품 렌더 · 필터 · 점진 로드 · 작품 모달 · 히어로 슬라이드
-  data/works.json          작품 63개 · 영상 링크 155개 (원본 데이터 스냅샷)
+  data/works.json          작품 61개 · 영상 링크 149개 (YouTube 45 · Drive 104)
   hero/hero-1..5.jpg       히어로 배경 스틸 (1600px, 교차 페이드 + 켄번즈)
-  thumbs/01..63.jpg        작품 썸네일 (960×540, 일부 720×405)
-  logos/*                  공식 클라이언트 로고 17종 (SVG/투명 PNG)
+  thumbs/01..61.jpg        작품 썸네일 (960×540 전부 실제 프레임)
+  logos/*                  공식 클라이언트 로고 16종 (SVG/투명 PNG; SM 산하 아티스트는 SM 1개로 통합)
   favicon.svg
 .nojekyll                  GitHub Pages Jekyll 비활성화
 ```
 
 ## 고치기
 
-- 원천 데이터는 `work/portfolio/projects.py`(63개 작품·155개 링크). 손댄 뒤 `work/portfolio/rebuild_portfolio.py` → `python3 work/portfolio/src/build.py`를 실행하면
+- 원천 데이터는 `work/portfolio/projects.py`(61개 작품·149개 링크, 5카테고리: artist/brand/interview/public/wedding). 손댄 뒤 `work/portfolio/rebuild_portfolio.py` → `python3 work/portfolio/src/build.py`를 실행하면
   - `work/portfolio-site/` (이 사이트)
   - `mini-apps/portfolio/index.html` (Pickle 미니앱)
   - `downloads/hanminseok-portfolio.html` (이미지 data URI 내장 단독 HTML)
   세 가지가 한 번에 다시 만들어진다.
 - 로고 교체: `work/portfolio/logos/`의 파일을 바꾸고 `work/portfolio/src/build.py`의 `LOGOS` 목록(광학 크기 `s` 포함)을 수정한 뒤 빌드.
+- 썸네일 수동 보완: `work/portfolio/custom_thumbs/<작품 제목>.jpg`를 넣으면 `rebuild_portfolio.py`가 그 프레임을 우선 사용한다.
+- YouTube 링크 우선: `projects.py`의 링크 ID가 `yt:<videoId>`면 유튜브 URL, 아니면 Drive file id. 모달은 유튜브 링크가 있는 작품에 임베드 플레이어를 띄운다(미니앱은 네트워크 차단이라 썸네일+YouTube 링크만).
 - 히어로 스틸: `work/portfolio/assets/hero/hero-1..5.jpg` 교체(16:9, 1600px 권장).
 
 ## 배포

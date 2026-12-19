@@ -9,17 +9,17 @@ index.html                 페이지 (HTML + 링크: CSS/JS/데이터)
 assets/
   css/style.css            Cinematic Editorial 스타일 (다크 모노크롬, 반응형)
   js/app.js                작품 렌더 · 필터 · 점진 로드 · 작품 모달 · 히어로 슬라이드
-  data/works.json          작품 61개 · 영상 링크 149개 (YouTube 45 · Drive 104)
+  data/works.json          작품 61개 · 영상 링크 148개 (YouTube 57 · Drive 91)
   hero/hero-1..5.jpg       히어로 배경 스틸 (1600px, 교차 페이드 + 켄번즈)
   thumbs/01..61.jpg        작품 썸네일 (960×540 전부 실제 프레임)
-  logos/*                  공식 클라이언트 로고 16종 (SVG/투명 PNG; SM 산하 아티스트는 SM 1개로 통합)
+  logos/*                  공식 클라이언트 로고 17종 (SVG/투명 PNG; SM 산하 아티스트는 SM 1개로 통합, PARABLE 포함)
   favicon.svg
 .nojekyll                  GitHub Pages Jekyll 비활성화
 ```
 
 ## 고치기
 
-- 원천 데이터는 `work/portfolio/projects.py`(61개 작품·149개 링크, 5카테고리: artist/brand/interview/public/wedding). 손댄 뒤 `work/portfolio/rebuild_portfolio.py` → `python3 work/portfolio/src/build.py`를 실행하면
+- 원천 데이터는 `work/portfolio/projects.py`(61개 작품·148개 링크, 5카테고리: artist/brand/interview/public/wedding). 손댄 뒤 `work/portfolio/rebuild_portfolio.py` → `python3 work/portfolio/src/build.py`를 실행하면
   - `work/portfolio-site/` (이 사이트)
   - `mini-apps/portfolio/index.html` (Pickle 미니앱)
   - `downloads/hanminseok-portfolio.html` (이미지 data URI 내장 단독 HTML)

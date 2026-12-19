@@ -312,20 +312,20 @@
   "desc": "공연·제작 현장을 담은 비하인드와 스케치",
   "point": "다큐멘터리 리듬의 편집",
   "role": "",
-  "views": 0,
+  "views": 197,
   "thumb": "thumbs/12.jpg",
   "files": [
    {
-    "label": "비하인드 V2",
-    "link": "https://drive.google.com/file/d/1tGxr_8p6fIEL-diVQngjL477mkHpncBm/view",
-    "name": "NextOtaku 비하인드_V2.mp4",
-    "size": 6486747880
+    "label": "비하인드 V2 — 넥스트 오타쿠 공식",
+    "link": "https://www.youtube.com/watch?v=n6Ne32VUFts",
+    "name": "YouTube",
+    "size": 0
    },
    {
-    "label": "스케치 V2",
-    "link": "https://drive.google.com/file/d/1SZlAeO827-4t0w_SXdGL0jMpmo4iVz5T/view",
-    "name": "NextOtaku 스케치_V2.mp4",
-    "size": 629068310
+    "label": "스케치 V2 — 넥스트 오타쿠 공식",
+    "link": "https://www.youtube.com/watch?v=WBfrrRqFMfM",
+    "name": "YouTube",
+    "size": 0
    }
   ]
  },
@@ -338,20 +338,20 @@
   "desc": "태민 콘서트 댄서 비하인드 2편",
   "point": "무대 밖 댄서들의 이야기를 2편으로 구성",
   "role": "",
-  "views": 0,
+  "views": 23931,
   "thumb": "thumbs/13.jpg",
   "files": [
    {
-    "label": "1편 ver2",
-    "link": "https://drive.google.com/file/d/1BFploFNJj2eDV2gPF4b4FgB2Epwwqt2-/view",
-    "name": "태민콘서트 댄서비하인드 1편_ver2.mp4",
-    "size": 4417221004
+    "label": "1편 — SMP FLOOR 공식",
+    "link": "https://www.youtube.com/watch?v=WueB8VGb1P4",
+    "name": "YouTube",
+    "size": 0
    },
    {
-    "label": "2편 ver5",
-    "link": "https://drive.google.com/file/d/1IMoYeZN7eTWX9JOV2aizaOJrF5B6Oo_P/view",
-    "name": "태민 콘서트 디하인드 2편_ver 5.mp4",
-    "size": 3227983289
+    "label": "2편 — SMP FLOOR 공식",
+    "link": "https://www.youtube.com/watch?v=pElyLkxSDzM",
+    "name": "YouTube",
+    "size": 0
    }
   ]
  },
@@ -364,14 +364,14 @@
   "desc": "NCT DREAM 커플링곡 회의 현장 비하인드",
   "point": "회의 현장의 자연스러운 대화 흐름",
   "role": "",
-  "views": 0,
+  "views": 545646,
   "thumb": "thumbs/14.jpg",
   "files": [
    {
-    "label": "ver6",
-    "link": "https://drive.google.com/file/d/1vgFH3dBbmwNoYzBUUz1ICCoEVeKY01NZ/view",
-    "name": "NCT 커플링곡 회의 비하인드_ver6.mp4",
-    "size": 3387425114
+    "label": "커플링곡 회의 — NCT DREAM 공식",
+    "link": "https://www.youtube.com/watch?v=ERPBAEagQrY",
+    "name": "YouTube",
+    "size": 0
    },
    {
     "label": "클린본",
@@ -412,24 +412,18 @@
   "cat": "artist",
   "year": "2025",
   "title": "이세계아이돌 · 이세계 페스티벌",
-  "client": "이세계아이돌",
-  "desc": "이세계아이돌과 이세계 페스티벌 영상 (out2·out3 원본)",
-  "point": "",
+  "client": "패러블 엔터테인먼트 · 이세계아이돌",
+  "desc": "이세계 페스티벌 2025 현장 스케치 필름",
+  "point": "공연 현장의 열기를 담은 스케치 필름",
   "role": "",
-  "views": 0,
+  "views": 22526,
   "thumb": "thumbs/16.jpg",
   "files": [
    {
-    "label": "이세계 페스티벌 out3",
-    "link": "https://drive.google.com/file/d/1w5gekrkwwhKyMAp_JUICHKMsnKAB9O4E/view",
-    "name": "이세계 페스티벌_out3_무압축본.mov",
-    "size": 6981853204
-   },
-   {
-    "label": "이세계아이돌 out2",
-    "link": "https://drive.google.com/file/d/1ZTYeTJX5-qZDdFVomDrWJULlC9Nu4sgv/view",
-    "name": "이세게아이돌_out2_무압축본.mov",
-    "size": 10578725996
+    "label": "이세계 페스티벌 2025 현장 스케치 — PARABLE 공식",
+    "link": "https://www.youtube.com/watch?v=v4itivUAVTM",
+    "name": "YouTube",
+    "size": 0
    }
   ]
  },
@@ -468,14 +462,14 @@
   "desc": "월드 투어를 1분·30초·15초로 압축한 버전별 영상",
   "point": "9:16 · 4:5 · 1:1 비율별 멀티 포맷",
   "role": "",
-  "views": 0,
+  "views": 15189,
   "thumb": "thumbs/18.jpg",
   "files": [
    {
-    "label": "1분 영상",
-    "link": "https://drive.google.com/file/d/1JqrbMZHOmm1KDbjfD3DQGr8OsgW7SUmv/view",
-    "name": "2025 KEYLAND Uncanny Valley 투어_유튜브 업로드용_1분영상_1920X1080_OUT4.mp4",
-    "size": 362783651
+    "label": "1분 티저 — SHINee 공식",
+    "link": "https://www.youtube.com/watch?v=DG3cw9vSngo",
+    "name": "YouTube",
+    "size": 0
    }
   ]
  },
@@ -992,10 +986,10 @@
     "size": 1273463857
    },
    {
-    "label": "2025 스케치",
-    "link": "https://drive.google.com/file/d/1lUxdJKSqY1wSPy92mfc-L31pmdWvvFy8/view",
-    "name": "2025 강동선사문화축제 스케치 영상_V1.mp4",
-    "size": 2000759512
+    "label": "2025 스케치 — 강동구청 공식",
+    "link": "https://www.youtube.com/watch?v=OEvjReVtUAw",
+    "name": "YouTube",
+    "size": 0
    },
    {
     "label": "2025 하이라이트 FINAL",
@@ -1062,10 +1056,10 @@
   "thumb": "thumbs/37.jpg",
   "files": [
    {
-    "label": "2024 스케치 V7",
-    "link": "https://drive.google.com/file/d/1dZMZeMvAKy0lLa8oEMIRYdv6FibsV0Ek/view",
-    "name": "2024 남한산성문화제 스케치_V7.mp4",
-    "size": 731427716
+    "label": "2024 스케치 Part.2 — 광주시문화재단 공식",
+    "link": "https://www.youtube.com/watch?v=1K36RMkE-XQ",
+    "name": "YouTube",
+    "size": 0
    },
    {
     "label": "2024 홍보영상 VER6",
@@ -1150,10 +1144,10 @@
     "size": 1159038758
    },
    {
-    "label": "사전홍보영상 ver6",
-    "link": "https://drive.google.com/file/d/1yJG_dQcgOVxS_f7rIIRJLNAp25xhsgZ6/view",
-    "name": "금천구하모니축제 사전홍보영상_ver6.mp4",
-    "size": 103724958
+    "label": "사전홍보영상 — 금천하모니TV 공식",
+    "link": "https://www.youtube.com/watch?v=GNXExxhydh0",
+    "name": "YouTube",
+    "size": 0
    }
   ]
  },
@@ -1358,14 +1352,14 @@
   "desc": "2023 천호가을축제 현장 스케치",
   "point": "가을 축제의 현장감을 담은 편집",
   "role": "",
-  "views": 0,
+  "views": 1192,
   "thumb": "thumbs/46.jpg",
   "files": [
    {
-    "label": "스케치 ver4",
-    "link": "https://drive.google.com/file/d/1nqNnw1_WRjGZGm5BTaYL-cyXh1rTVPFD/view",
-    "name": "천호가을축제 스케치_ver4.mp4",
-    "size": 489192964
+    "label": "스케치 — 정원도시 서울 공식",
+    "link": "https://www.youtube.com/watch?v=8S5p1_24ov4",
+    "name": "YouTube",
+    "size": 0
    }
   ]
  },
@@ -1450,14 +1444,14 @@
   "desc": "캄보디아 12주년 해외봉사 현장 스케치",
   "point": "봉사 현장의 순간들을 이어 붙인 스케치",
   "role": "",
-  "views": 0,
+  "views": 17,
   "thumb": "thumbs/50.jpg",
   "files": [
    {
-    "label": "스케치 V2",
-    "link": "https://drive.google.com/file/d/1UAgaBEK4hNUGAJ2CJrJNiEos9kfva7kR/view",
-    "name": "캄보디아 12주년 해외봉사 스케치_V2.mp4",
-    "size": 1440219013
+    "label": "스케치 — 아시아희망나무 공식",
+    "link": "https://www.youtube.com/watch?v=R4LGHaFs-e8",
+    "name": "YouTube",
+    "size": 0
    }
   ]
  },

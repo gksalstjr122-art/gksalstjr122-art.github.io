@@ -12,29 +12,20 @@
   var INITIAL = 12;
   var STEP = 12;
 
+  /* 5 categories: artist(조회수순) → brand → interview → public → wedding.
+     DATA is already ordered by the build (ARTIST & BEHIND: official YouTube views desc). */
   var CATS = [
     { key: 'all', label: 'ALL', ko: '전체' },
-    { key: 'behind', label: 'BEHIND', ko: '비하인드·제작기' },
-    { key: 'live', label: 'LIVE', ko: '라이브·리캡' },
-    { key: 'fashion', label: 'FASHION', ko: '패션·광고' },
-    { key: 'public', label: 'PUBLIC', ko: '공공·축제' },
-    { key: 'brand', label: 'BRAND', ko: '브랜드·홍보' },
-    { key: 'wedding', label: 'WEDDING', ko: '웨딩·다큐' }
+    { key: 'artist', label: 'ARTIST & BEHIND', ko: '아티스트·비하인드' },
+    { key: 'brand', label: 'BRAND & FASHION', ko: '브랜드·패션' },
+    { key: 'interview', label: 'INTERVIEW', ko: '인터뷰' },
+    { key: 'public', label: 'PUBLIC & FESTIVAL', ko: '공공·축제' },
+    { key: 'wedding', label: 'WEDDING', ko: '웨딩' }
   ];
   var CAT = {};
   CATS.forEach(function (c) { CAT[c.key] = c; });
 
-  /* Curated opening: entertainment, fashion and public work mixed for a first visit. */
-  var FEATURED = [1, 25, 29, 24, 4, 30, 5, 28, 20, 27, 31, 21];
-
-  var ORDER = (function () {
-    var byI = {};
-    DATA.forEach(function (w) { byI[w.i] = w; });
-    var out = [];
-    FEATURED.forEach(function (i) { if (byI[i]) { out.push(byI[i]); byI[i] = null; } });
-    DATA.forEach(function (w) { if (byI[w.i]) out.push(w); });
-    return out;
-  })();
+  var ORDER = DATA.slice();
 
   var state = { filter: 'all', shown: INITIAL };
 
@@ -49,6 +40,17 @@
     return Math.max(1, Math.round(n / 1048576)) + ' MB';
   }
   function hostOf(link) { return /youtu\.?be/i.test(link || '') ? 'YouTube' : 'Drive'; }
+  function ytIdOf(link) {
+    if (!/youtu\.?be/i.test(link || '')) return null;
+    var m = /[?&]v=([A-Za-z0-9_-]{6,})/.exec(link || '');
+    return m ? m[1] : null;
+  }
+  function fmtViews(n) {
+    n = Number(n) || 0;
+    if (n >= 100000000) return (n / 100000000).toFixed(1) + '억';
+    if (n >= 10000) return (n / 10000).toFixed(1) + '만';
+    return String(n);
+  }
   function thumbSrc(w) { return PREFIX + w.thumb; }
 
   var ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>';
@@ -104,9 +106,10 @@
           '<span class="card-play" aria-hidden="true">' + PLAY + '</span>' +
         '</figure>';
     }
+    var viewsBit = w.views ? ' · <span class="card-views" title="YouTube 조회수">▶ ' + esc(fmtViews(w.views)) + '</span>' : '';
     card.innerHTML = media +
       '<div class="card-body">' +
-        '<p class="card-meta">' + esc(w.year) + ' · ' + esc(CAT[w.cat].label) + '</p>' +
+        '<p class="card-meta">' + esc(w.year) + ' · ' + esc(CAT[w.cat].label) + viewsBit + '</p>' +
         '<h3 class="card-title">' + esc(w.title) + '</h3>' +
         '<p class="card-client">' + esc(w.client) + '</p>' +
       '</div>';
@@ -206,14 +209,27 @@
 
   function fillModal(w) {
     currentW = w;
-    if (w.thumb) {
+    var files = w.files || [];
+    var ytFiles = files.filter(function (f) { return ytIdOf(f.link); });
+    var firstYt = ytFiles.length ? ytIdOf(ytFiles[0].link) : null;
+    var canEmbed = !!firstYt && !window.__MINI__;
+    if (canEmbed) {
+      mMedia.className = 'modal-media has-yt';
+      mMedia.innerHTML =
+        '<iframe class="yt-frame" id="yt-frame" src="https://www.youtube.com/embed/' + esc(firstYt) + '?rel=0" title="' + esc(w.title) + ' — YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+        '<a class="yt-open" id="yt-open" href="https://www.youtube.com/watch?v=' + esc(firstYt) + '" target="_blank" rel="noopener">YouTube에서 보기 ' + ARROW + '</a>';
+    } else if (w.thumb) {
       mMedia.className = 'modal-media';
-      mMedia.innerHTML = '<img src="' + esc(thumbSrc(w)) + '" alt="' + esc(w.title) + ' 스틸컷">';
+      var ov = firstYt ? '<a class="yt-open" href="https://www.youtube.com/watch?v=' + esc(firstYt) + '" target="_blank" rel="noopener">YouTube에서 보기 ' + ARROW + '</a>' : '';
+      mMedia.innerHTML = '<img src="' + esc(thumbSrc(w)) + '" alt="' + esc(w.title) + ' 스틸컷">' + ov;
+    } else if (firstYt) {
+      mMedia.className = 'modal-media';
+      mMedia.innerHTML = '<a class="yt-poster" href="https://www.youtube.com/watch?v=' + esc(firstYt) + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + esc(firstYt) + '/hqdefault.jpg" alt="' + esc(w.title) + ' YouTube 썸네일"><span class="yt-open">YouTube에서 보기 ' + ARROW + '</span></a>';
     } else {
       mMedia.className = 'modal-media slate';
       mMedia.textContent = w.title;
     }
-    mMeta.textContent = w.year + ' · ' + CAT[w.cat].label;
+    mMeta.textContent = w.year + ' · ' + CAT[w.cat].label + (w.views ? ' · YouTube 조회수 ' + Number(w.views).toLocaleString('ko-KR') + '회' : '');
     mTitle.textContent = w.title;
     mClient.textContent = w.client;
     mDesc.textContent = w.desc || '';
@@ -221,16 +237,25 @@
     if (w.point) { mPoint.textContent = w.point; mPointWrap.hidden = false; } else { mPointWrap.hidden = true; }
     if (w.role) { mRole.textContent = w.role; mRoleWrap.hidden = false; } else { mRoleWrap.hidden = true; }
 
-    var files = w.files || [];
     mCount.textContent = files.length + (files.length === 1 ? ' VERSION' : ' VERSIONS');
     mLinks.innerHTML = files.map(function (f, k) {
       var host = hostOf(f.link);
+      var yid = ytIdOf(f.link);
       var fileLine = (f.name || '') + (f.size ? ' · ' + fmtSize(f.size) : '');
+      if (yid && !window.__MINI__) {
+        return '<div class="m-link yt-link' + (k === 0 ? ' primary' : '') + (k === 0 && firstYt === yid ? ' is-playing' : '') + '" data-yt="' + esc(yid) + '" role="button" tabindex="0" aria-label="' + esc(f.label || '영상') + ' 재생">' +
+          '<span class="m-link-main">' +
+            '<span class="m-link-label">' + esc(f.label || '영상 보기') + '</span>' +
+            '<span class="m-link-file">YouTube</span>' +
+          '</span>' +
+          '<a class="m-link-side" href="' + esc(f.link) + '" target="_blank" rel="noopener">YouTube에서 보기 ' + ARROW + '</a>' +
+        '</div>';
+      }
       if (k === 0) {
         return '<a class="m-link primary" href="' + esc(f.link) + '" target="_blank" rel="noopener">' +
           '<span class="m-link-main">' +
             '<span class="m-link-label">' + esc(f.label || '영상 보기') + '</span>' +
-            '<span class="m-link-file">' + esc(fileLine) + '</span>' +
+            '<span class="m-link-file">' + esc(yid ? 'YouTube' : fileLine) + '</span>' +
           '</span>' +
           '<span class="m-link-side"><svg class="play-tri" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 1 9 5 1.5 9z" fill="currentColor"/></svg>' + host + ' ↗</span>' +
         '</a>';
@@ -238,11 +263,26 @@
       return '<a class="m-link" href="' + esc(f.link) + '" target="_blank" rel="noopener">' +
         '<span class="m-link-main">' +
           '<span class="m-link-label">' + esc(f.label || '영상 보기') + '</span>' +
-          '<span class="m-link-file">' + esc(fileLine) + '</span>' +
+          '<span class="m-link-file">' + esc(yid ? 'YouTube' : fileLine) + '</span>' +
         '</span>' +
         '<span class="m-link-side">' + host + ' ' + ARROW + '</span>' +
       '</a>';
     }).join('');
+
+    if (!window.__MINI__) {
+      mLinks.querySelectorAll('.yt-link').forEach(function (el) {
+        function play() {
+          var id = el.getAttribute('data-yt');
+          var fr = document.getElementById('yt-frame');
+          if (fr) { fr.src = 'https://www.youtube.com/embed/' + id + '?rel=0'; }
+          var op = document.getElementById('yt-open'); if (op) op.href = 'https://www.youtube.com/watch?v=' + id;
+          mLinks.querySelectorAll('.yt-link').forEach(function (x) { x.classList.remove('is-playing'); });
+          el.classList.add('is-playing');
+        }
+        el.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('a')) return; play(); });
+        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+      });
+    }
 
     var list = navList();
     var pos = list.indexOf(w);
